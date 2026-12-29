@@ -105,7 +105,7 @@ footer{padding-block:34px 90px;font-size:14.5px;color:var(--muted)}footer b{colo
 @media screen and (max-width:560px){body{font-size:16px}section{padding-block:42px}.verdict{grid-template-columns:1fr}.kpi{padding:14px}.kpi .v{font-size:25px}.facts{grid-template-columns:1fr 1fr}.lv button,.axis{grid-template-columns:1fr}.axis>span{display:none}.lv .rg{margin-inline:34px}.axis div{margin-inline:34px}.panel{padding:16px}.ill{min-width:820px}.mob{display:inline}.sl{grid-template-columns:1fr auto}.sl input{grid-column:1/3;grid-row:2}.logo img{height:38px}.top .wrap{padding-inline:10px;gap:8px}.cmp{min-width:620px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media print{@page{size:A4 landscape;margin:10mm}body{font-size:12.5pt;background:#fff}body::after,.pager,.round,.top nav{display:none!important}.top{position:static;box-shadow:none}.top .wrap{justify-content:space-between}.top .solar{display:block}
-main,footer{zoom:.64}.top .wrap{max-width:none;padding-inline:0}.map-grid{grid-template-columns:42fr 58fr}h3{break-after:avoid}#chk{grid-template-columns:1fr 1fr}section{padding-block:10px}section>.wrap>header{margin-bottom:18px}.wrap{max-width:none}.lede{max-width:none}footer{padding-block:14px;break-inside:avoid}.scroll-x{overflow:visible}.ill{width:74%;margin:auto}#funciona .parts,#funciona .note{display:none}#inside{break-before:page}.ponly{display:block;columns:2;column-gap:40px;margin:0;padding-left:22px}.ponly li{break-inside:avoid;margin-bottom:6px}section+section{break-before:page}.panel{box-shadow:none;background:#fff;border-color:#c9d6c8;break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}h2,header{break-after:avoid}}
+main,footer{zoom:.64}.top .wrap{max-width:none;padding-inline:0}.map-grid{grid-template-columns:42fr 58fr}h3{break-after:avoid}#chk{grid-template-columns:1fr 1fr}section{padding-block:10px}section>.wrap>header{margin-bottom:18px}.wrap{max-width:none}.lede{max-width:none}footer{padding-block:14px;break-inside:avoid}.scroll-x{overflow:visible}.ill{width:74%;margin:auto}#funciona .parts,#funciona .note,#kind{display:none}#inside{break-before:page}.ponly{display:block;columns:2;column-gap:40px;margin:0;padding-left:22px}.ponly li{break-inside:avoid;margin-bottom:6px}section+section{break-before:page}.panel{box-shadow:none;background:#fff;border-color:#c9d6c8;break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}h2,header{break-after:avoid}}
 </style>
 </head>
 <body>
@@ -143,18 +143,19 @@ main,footer{zoom:.64}.top .wrap{max-width:none;padding-inline:0}.map-grid{grid-t
   <header><h2>Como a estufa funciona</h2><p class="lede">O resíduo vira calor, a água quente leva esse calor às câmaras e a madeira sai com 12% de umidade. A água não encosta na madeira.</p></header>
   <div class="panel scene-grid">
     <h3>O caminho, da serraria à madeira seca</h3>
-    <div class="scroll-x"><svg class="ill" id="iso" viewBox="0 0 1200 690" role="img" aria-label="Maquete da serraria: o resíduo vai ao silo e à caldeira, a água quente vai à estufa e volta, e a madeira passa pela estufa e sai seca"></svg></div>
+    <div class="scroll-x"><svg class="ill" id="iso" viewBox="0 -40 1200 730" role="img" aria-label="Maquete da serraria: o resíduo vai ao silo e à caldeira, a água quente vai à estufa e volta, e a madeira passa pela estufa e sai seca"></svg></div>
     <div class="parts" id="b1" role="group" aria-label="Partes da estufa"></div>
     <div class="note" id="t1" aria-live="polite"></div>
     <ol class="ponly" id="pl"></ol>
-    <p class="small">Siga os números de 1 a 5 e toque em cada parte. A posição dos prédios é ilustrativa. <span class="mob">No celular, deslize o desenho para o lado.</span></p>
+    <p class="small">Siga os números de 1 a 5 (4A e 4B são as duas estufas) e toque em cada parte. A posição dos prédios é ilustrativa. <span class="mob">No celular, deslize o desenho para o lado.</span></p>
   </div>
   <div class="panel scene-grid" id="inside" style="margin-top:18px">
     <h3>Por dentro de uma câmara</h3>
+    <div class="seg" id="kind" role="group" aria-label="Tipo de madeira"><button aria-pressed="true" data-k="d">Madeira densa: 11 dias</button><button aria-pressed="false" data-k="l">Leve e média: 6 dias</button></div>
     <div class="scroll-x"><svg class="ill" id="cut" viewBox="0 0 1200 570" role="img" aria-label="Corte de uma câmara: o fogo aquece a água, a água aquece o ar, os ventiladores passam o ar entre as tábuas e a umidade sai pelo telhado"></svg></div>
-    <div class="sl"><label for="day">Madeira densa na estufa</label><input id="day" type="range" min="0" max="11" value="4" step="1"><output id="dayo" class="num"></output></div>
+    <div class="sl"><label for="day" id="dayl"></label><input id="day" type="range" min="0" max="11" value="4" step="1"><output id="dayo" class="num"></output></div>
     <div class="note" id="t3" style="min-height:0"></div>
-    <p class="small">Arraste os dias para ver a madeira secar. A entrada (30%) e a saída (12%) vêm do estudo; a descida entre elas é ilustrativa. <span class="mob">No celular, deslize o desenho para o lado.</span></p>
+    <p class="small">Arraste os dias para ver a madeira secar. A umidade de entrada (30% na densa, 130% na leve e média) é premissa do estudo, e a descida até os 12% é ilustrativa. A conta é feita sobre o peso da madeira seca, por isso pode passar de 100%. <span class="mob">No celular, deslize o desenho para o lado.</span></p>
   </div>
 </div></section>
 
@@ -265,67 +266,74 @@ $("#theme").onclick=()=>{const r=document.documentElement,t=r.dataset.theme==="d
 const poly=(a,f,e="")=>`<polygon points="${pt(a)}" fill="${f}" ${e}/>`,line=(a,c,w,e="")=>`<polyline points="${pt(a)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${e}/>`;
 const box=(x,y,w,d,h,[t,l,r],z=0)=>poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],l)+poly([[x+w,y+d,z],[x+w,y,z],[x+w,y,z+h],[x+w,y+d,z+h]],r)+poly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],t);
 const G=["#3f8a5c","#2f7049","#24573a"],roof=(x,y,w,d,h,r,wall)=>poly([[x+w,y+d,h],[x+w,y,h],[x+w,y+d/2,h+r]],wall)+poly([[x-.2,y-.2,h],[x+w+.2,y-.2,h],[x+w+.2,y+d/2,h+r],[x-.2,y+d/2,h+r]],G[0])+poly([[x-.2,y+d+.2,h-.1],[x+w+.2,y+d+.2,h-.1],[x+w+.2,y+d/2,h+r],[x-.2,y+d/2,h+r]],G[1]);
-const W=["#fbf7ec","#efe7d3","#d9ceb4"],M=["#dfe6e2","#b9c5bf","#93a29b"],B=["#d89a5a","#b8743a","#96592a"];
+const W=["#fbf7ec","#efe7d3","#d9ceb4"],M=["#dfe6e2","#b9c5bf","#93a29b"],BD=["#9a6236","#7a4723","#5c3316"],BL=["#f0cb96","#dcab66","#bb8745"];
 const faceL=(x,y,z,s)=>{const p=P(x,y,z);return `<g transform="matrix(1 .5 0 1 ${p[0]} ${p[1]})">${s}</g>`};
-const planks=(x,y,w,d,n,z=0)=>Array(n).fill(0).map((_,i)=>box(x,y,w,d,.2,B,z+i*.28)).join("");
+const planks=(x,y,w,d,n,B=BD,z=0)=>Array(n).fill(0).map((_,i)=>box(x,y,w,d,.2,B,z+i*.28)).join("");
 const cyl=(x,y,r,h,[t,l,s],z=0)=>{const [a,b]=P(x,y,z),R=r*1.414*U,q=R/2,H=h*U,id="g"+Math.round(x*100+y);return `<defs><linearGradient id="${id}"><stop offset="0" stop-color="${l}"/><stop offset=".35" stop-color="${t}"/><stop offset="1" stop-color="${s}"/></linearGradient></defs><path d="M${a-R} ${b-H}V${b}A${R} ${q} 0 0 0 ${a+R} ${b}V${b-H}z" fill="url(#${id})"/><ellipse cx="${a}" cy="${b-H}" rx="${R}" ry="${q}" fill="${t}"/>`};
 const tree=(x,y,k=1)=>{const [a,b]=P(x,y);return `<ellipse cx="${a}" cy="${b}" rx="${17*k}" ry="${7*k}" fill="#9dbb8c"/><path d="M${a} ${b}v${-20*k}" stroke="#7a5230" stroke-width="${5*k}"/><circle cx="${a}" cy="${b-34*k}" r="${20*k}" fill="#4f9560"/><circle cx="${a-6*k}" cy="${b-39*k}" r="${12*k}" fill="#6fb07a"/>`};
 const pathD=a=>"M"+a.map(p=>P(...p).map(v=>v.toFixed(1)).join(" ")).join("L");
 const mover=(a,dur,beg,s)=>`<g>${s}<animateMotion dur="${dur}s" begin="${beg}s" repeatCount="indefinite" path="${pathD(a)}"/></g>`;
-const load=`<g transform="translate(${-OX} ${-OY})">${planks(-.55,-.3,1.1,.6,3)}</g>`;
+const load=B=>`<g transform="translate(${-OX} ${-OY})">${planks(-.55,-.3,1.1,.6,3,B)}</g>`;
 const chips=[0,1,2].map(i=>`<circle cx="${i*8-8}" cy="${i%2*5-6}" r="4.5" fill="#e0a92e" stroke="#a87411"/>`).join("");
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let s=`<rect width="1200" height="690" fill="#e6f0ea"/>`+poly([[-1,-1.2,-.5],[25.2,-1.2,-.5],[25.2,10.2,-.5],[-1,10.2,-.5]],"#8aa97b")+box(-1,-1.2,26.2,11.4,.5,["#c9dcb9","#a5bf92","#8fab7d"],-.5);
+let s=`<rect y="-40" width="1200" height="730" fill="#e6f0ea"/>`+poly([[-1,-1.2,-.5],[25.2,-1.2,-.5],[25.2,10.2,-.5],[-1,10.2,-.5]],"#8aa97b")+box(-1,-1.2,26.2,11.4,.5,["#c9dcb9","#a5bf92","#8fab7d"],-.5);
 /* road, yard */
-s+=poly([[1,4.1],[24.8,4.1],[24.8,5.3],[1,5.3]],"#e9dcc0")+poly([[7.3,2.8],[8.5,2.8],[8.5,4.2],[7.3,4.2]],"#e9dcc0")+poly([[21.9,.2],[24.8,.2],[24.8,4.2],[21.9,4.2]],"#e9dcc0");
-s+=[-.4,5.2,10.3,21.4].map(x=>tree(x,-.6,.9)).join("");
-/* sawmill */
-s+=box(0,0,4.2,3.2,1.7,W)+faceL(0,3.2,1.7,`<rect x="14" y="10" width="106" height="44" fill="#5b4632"/><g transform="translate(66 34)"><g class="spin"><circle r="19" fill="#e4eaea" stroke="#7d8b86" stroke-width="5" stroke-dasharray="5 4"/><circle r="4" fill="#7d8b86"/></g></g><rect x="14" y="36" width="106" height="8" fill="#c98a4b"/>`)+roof(0,0,4.2,3.2,1.7,.75,W[2]);
-s+=[[.2,0],[.2,1],[.2,2]].map(([x,i])=>{const [a,b]=P(-.5,4+i*.42,.1);const e=P(.8,4+i*.42,.1);return `<path d="M${a} ${b}L${e[0]} ${e[1]}" stroke="#8a5a30" stroke-width="13" stroke-linecap="round"/><ellipse cx="${e[0]+2}" cy="${e[1]+1}" rx="6" ry="7" fill="#e3b27c"/>`}).join("");
-/* shed */
-s+=planks(6.6,.5,1.2,2,5)+planks(8.3,.5,1.2,2,5)+[[6.2,2.9],[9.8,2.9],[9.8,.1]].map(([x,y])=>line([[x,y,0],[x,y,1.75]],"#6d4c30",6)).join("")+roof(6.2,0,3.6,3,1.75,.6,"none");
-/* kiln with eight doors and solar roof */
-s+=box(11.4,0,9.6,3,2,["#e9f0ea",W[1],W[2]])+Array(8).fill(0).map((_,i)=>faceL(11.4+i*1.2,3,2,`<rect x="5" y="12" width="29" height="50" rx="2" fill="#ffd9a0" stroke="#6d4c30" stroke-width="2.5"/>${[0,1,2,3].map(k=>`<rect x="9" y="${21+k*10}" width="21" height="6" fill="${i<5?"#8f4f1f":"#c98a4b"}"/>`).join("")}`)).join("");
-s+=Array(6).fill(0).map((_,i)=>{const x=11.8+i*1.5;return poly([[x,.4,2.05],[x+1.25,.4,2.05],[x+1.25,2.5,2.05],[x,2.5,2.05]],"#24507e")+line([[x+.62,.4,2.05],[x+.62,2.5,2.05]],"#8db8de",1.5)+line([[x,1.45,2.05],[x+1.25,1.45,2.05]],"#8db8de",1.5)}).join("");
-/* dry stacks under a roof */
-s+=line([[24.6,.3,0],[24.6,.3,2.15]],"#6d4c30",6)+planks(22.2,.6,2.1,1.1,6)+planks(22.2,2.2,2.1,1.1,6)+[[21.9,3.5],[24.6,3.5]].map(([x,y])=>line([[x,y,0],[x,y,2.15]],"#6d4c30",6)).join("")+roof(21.9,.2,2.7,3.4,2.15,.6,"none");
-/* conveyor: residue to the silo */
-const C1=[[2.2,3.3,1],[2.2,7.2,1.9]],C2=[[3.1,8.2,.4],[5.6,8.2,.8]];
-/* wood route */
-const R1=[[2.8,4.7],[24,4.7]],R0=[[2.8,4.7],[7.9,4.7],[7.9,2.6]];
-s+=line([[4,4.7],[21.6,4.7]],"#a5652c",4,'stroke-dasharray="2 13"')+(still?"":mover(R1,11,0,load)+mover(R1,11,-5.5,load)+mover(R0,6,0,load));
-s+=line([[2.2,5.7,0],[2.2,5.7,1.5]],"#7d8b86",5)+line(C1,"#5f6f68",15)+line(C1,"#e0a92e",8,'stroke-dasharray="3 12" class="dash"');
-/* pipes */
-const hot=[[9,7.7,.35],[15.4,7.7,.35],[15.4,3.05,.35],[15.4,3.05,.9]],cold=[[16.3,3.05,.9],[16.3,3.05,.3],[16.3,8.6,.3],[9,8.6,.3]];
-const pipe=(a,c,l)=>line(a,"#fff",15)+line(a,c,11)+line(a,l,4,'stroke-dasharray="12 18" class="dash"');
-s+=pipe(cold,"#2f7fc6","#d4e9fb")+pipe(hot,"#d5432a","#ffd9cf");
-s+=line([[19.6,7.1,.1],[19.6,3.05,.1],[19.6,3.05,.6]],"#d9a400",5);
+s+=poly([[1,4.1],[24.8,4.1],[24.8,5.3],[1,5.3]],"#e9dcc0")+poly([[7.9,5.2],[9.1,5.2],[9.1,6.8],[7.9,6.8]],"#e9dcc0")+poly([[21.9,.2],[24.8,.2],[24.8,4.2],[21.9,4.2]],"#e9dcc0");
+s+=[21.4].map(x=>tree(x,-.6,.9)).join("");
 /* silo and boiler house */
-s+=cyl(2.2,8.2,1.05,2.3,["#f3e7c4","#d9b45c","#a97f22"])+(()=>{const [a,b]=P(2.2,8.2,2.3),R=1.12*1.414*U;return `<path d="M${a-R} ${b}L${a} ${b-34}L${a+R} ${b}A${R} ${R/2} 0 0 1 ${a-R} ${b}z" fill="#2f7049"/>`})();
+const C2=[[3.1,2.2,.4],[5.6,2.2,.8]];
+s+=cyl(2.2,2,1.05,2.3,["#f3e7c4","#d9b45c","#a97f22"])+(()=>{const [a,b]=P(2.2,2,2.3),R=1.12*1.414*U;return `<path d="M${a-R} ${b}L${a} ${b-34}L${a+R} ${b}A${R} ${R/2} 0 0 1 ${a-R} ${b}z" fill="#2f7049"/>`})();
 s+=line(C2,"#5f6f68",15)+line(C2,"#e0a92e",8,'stroke-dasharray="3 12" class="dash"');
-s+=cyl(9.7,6.9,.27,4.6,["#f1f4f2","#c3cdc8","#8b9992"])+(()=>{const [a,b]=P(9.7,6.9,4.6);return [0,1].map(i=>`<circle class="up" style="animation-delay:${-i*1.3}s" cx="${a+i*7}" cy="${b-12}" r="${9+i*2}" fill="#fff" opacity=".8"/>`).join("")})();
-s+=box(5.6,7,3.4,2.4,1.6,W)+faceL(5.6,9.4,1.6,`<rect x="20" y="12" width="68" height="36" rx="16" fill="#4a3528"/><g transform="translate(54 48)"><path class="fire" d="M-26 0c-6-16 6-20 6-32 9 6 10 12 9 18 6-6 8-14 6-22 13 9 15 18 13 26 5-3 7-8 7-13 10 9 8 18 3 23z" fill="#f08a24"/><path class="fire" d="M-10 0c-3-8 5-10 6-18 9 7 12 12 8 18z" fill="#ffd34d"/></g>`)+roof(5.6,7,3.4,2.4,1.6,.55,W[2]);
+s+=cyl(8.3,.6,.27,4.6,["#f1f4f2","#c3cdc8","#8b9992"])+(()=>{const [a,b]=P(8.3,.6,4.6);return [0,1].map(i=>`<circle class="up" style="animation-delay:${-i*1.3}s" cx="${a+i*7}" cy="${b-12}" r="${9+i*2}" fill="#fff" opacity=".8"/>`).join("")})();
+s+=box(5.6,1.3,3.4,2.4,1.6,W)+faceL(5.6,3.7,1.6,`<rect x="20" y="12" width="68" height="36" rx="16" fill="#4a3528"/><g transform="translate(54 48)"><path class="fire" d="M-26 0c-6-16 6-20 6-32 9 6 10 12 9 18 6-6 8-14 6-22 13 9 15 18 13 26 5-3 7-8 7-13 10 9 8 18 3 23z" fill="#f08a24"/><path class="fire" d="M-10 0c-3-8 5-10 6-18 9 7 12 12 8 18z" fill="#ffd34d"/></g>`)+roof(5.6,1.3,3.4,2.4,1.6,.55,W[2]);
+/* two kilns: five chambers for dense wood, three for light and medium */
+const kiln=(x,n,wall,band,wood,door)=>box(x,0,n*1.2,3,2,wall)+faceL(x,3,2,`<rect width="${n*1.2*U}" height="9" fill="${band}"/>`)+Array(n).fill(0).map((_,i)=>faceL(x+i*1.2,3,2,`<rect x="5" y="14" width="29" height="48" rx="2" fill="${door}" stroke="#4a3322" stroke-width="2.5"/>${[0,1,2,3].map(k=>`<rect x="9" y="${22+k*10}" width="21" height="6.5" fill="${wood}"/>`).join("")}`)).join("");
+s+=kiln(11.4,5,["#e9f0ea","#cfa27a","#b08259"],"#5c3316","#5c3316","#f6c98f")+kiln(17.9,3,["#eef4ec","#fbf4e2","#e2d6b8"],"#dcab66","#d29a4e","#fff3d8");
+s+=[11.7,13.1,14.5,15.9,18.15,19.75].map(x=>poly([[x,.4,2.05],[x+1.25,.4,2.05],[x+1.25,2.5,2.05],[x,2.5,2.05]],"#24507e")+line([[x+.62,.4,2.05],[x+.62,2.5,2.05]],"#8db8de",1.5)+line([[x,1.45,2.05],[x+1.25,1.45,2.05]],"#8db8de",1.5)).join("");
+/* pipes: hot header above the doors, return header at their foot, so they never cross */
+s+=line([[4,4.7],[23,4.7]],"#a5652c",4,'stroke-dasharray="2 13"');
+const hot=[[9,3.2,1.1],[10.7,3.2,1.1],[10.7,3.2,1.9],[20.85,3.2,1.9]],cold=[[20.85,3.5,.05],[9,3.5,.05]];
+const pipe=(a,c,l)=>line(a,"#fff",15)+line(a,c,11)+line(a,l,4,'stroke-dasharray="12 18" class="dash"');
+const tap=(x,y,z,c)=>{const [a,b]=P(x,y,z);return `<circle cx="${a}" cy="${b}" r="6.5" fill="${c}" stroke="#fff" stroke-width="2.5"/>`};
+const doors=[0,1,2,3,4].map(i=>11.98+i*1.2).concat([0,1,2].map(i=>18.45+i*1.2));
+s+=pipe(cold,"#2f7fc6","#d4e9fb")+pipe(hot,"#d5432a","#ffd9cf")+doors.map(x=>tap(x,3.5,.05,"#2f7fc6")+tap(x,3.2,1.9,"#d5432a")).join("");
+s+=line([[20.25,7.5,.1],[20.25,3.05,.1],[20.25,3.05,.8]],"#d9a400",5);
+/* dry stacks under a roof */
+s+=line([[24.6,.3,0],[24.6,.3,2.15]],"#6d4c30",6)+planks(22.2,.6,2.1,1.1,6,BD)+planks(22.2,2.2,2.1,1.1,6,BL)+[[21.9,3.5],[24.6,3.5]].map(([x,y])=>line([[x,y,0],[x,y,2.15]],"#6d4c30",6)).join("")+roof(21.9,.2,2.7,3.4,2.15,.6,"none");
+/* conveyor: residue to the silo */
+const C1=[[2.2,6.2,.6],[2.2,3,2]];
+/* wood route */
+const RD=[[8.5,6.6],[8.5,4.7],[14.9,4.7],[14.9,3.3]],R0=[[2.8,6.4],[2.8,4.7],[8.5,4.7],[8.5,6.4]],RL=[[2.8,6.4],[2.8,5],[19.7,5],[19.7,3.3]],XD=[[16.7,3.3],[16.7,4.7],[23.2,4.7],[23.2,3.9]],XL=[[20.7,3.3],[20.7,5],[23.2,5],[23.2,3.9]];
+s+=(still?"":mover(R0,6,0,load(BD))+mover(RD,8,-3,load(BD))+mover(XD,7,-1,load(BD))+mover(RL,13,-7,load(BL))+mover(RL,13,-1,load(BL))+mover(XL,5,-2,load(BL)));
+s+=line([[2.2,3.9,0],[2.2,3.9,1.6]],"#7d8b86",5)+line(C1,"#5f6f68",15)+line(C1,"#e0a92e",8,'stroke-dasharray="3 12" class="dash"');
+/* sawmill */
+s+=box(0,6,4.2,3.2,1.7,W)+faceL(0,9.2,1.7,`<rect x="14" y="10" width="106" height="44" fill="#5b4632"/><g transform="translate(66 34)"><g class="spin"><circle r="19" fill="#e4eaea" stroke="#7d8b86" stroke-width="5" stroke-dasharray="5 4"/><circle r="4" fill="#7d8b86"/></g></g><rect x="14" y="36" width="106" height="8" fill="#c98a4b"/>`)+roof(0,6,4.2,3.2,1.7,.75,W[2]);
+s+=[[.2,0],[.2,1],[.2,2]].map(([x,i])=>{const [a,b]=P(4.6,7.4+i*.42,.1);const e=P(5.9,7.4+i*.42,.1);return `<path d="M${a} ${b}L${e[0]} ${e[1]}" stroke="#8a5a30" stroke-width="13" stroke-linecap="round"/><ellipse cx="${e[0]+2}" cy="${e[1]+1}" rx="6" ry="7" fill="#e3b27c"/>`}).join("");
+/* shed */
+s+=planks(7.2,6.5,1.2,2,5)+planks(8.9,6.5,1.2,2,5)+[[6.8,8.9],[10.4,8.9],[10.4,6.1]].map(([x,y])=>line([[x,y,0],[x,y,1.75]],"#6d4c30",6)).join("")+roof(6.8,6,3.6,3,1.75,.6,"none");
 /* battery, generator */
-s+=box(18.7,7.1,1.8,1.3,1.5,["#eef4f0","#cfdcd4","#a9bab1"])+faceL(18.7,8.4,1.5,[0,1,2].map(i=>`<rect x="8" y="${9+i*12}" width="42" height="8" rx="2" fill="${i<2?"#2fa066":"#fff"}" stroke="#2b6a45"/>`).join(""));
-s+=box(22.7,7.3,1.9,1.3,1.2,["#f6cf63","#e0a92e","#b98317"])+faceL(22.7,8.6,1.2,`<path d="m34 6-12 16h9l-4 13 14-18h-9z" fill="#fff"/>`);
-s+=tree(.1,9.3,.9)+tree(17.4,9.6,.8);
+s+=box(20.1,7.5,1.8,1.3,1.5,["#eef4f0","#cfdcd4","#a9bab1"])+faceL(20.1,8.8,1.5,[0,1,2].map(i=>`<rect x="8" y="${9+i*12}" width="42" height="8" rx="2" fill="${i<2?"#2fa066":"#fff"}" stroke="#2b6a45"/>`).join(""));
+s+=box(23,7.6,1.9,1.3,1.2,["#f6cf63","#e0a92e","#b98317"])+faceL(23,8.9,1.2,`<path d="m34 6-12 16h9l-4 13 14-18h-9z" fill="#fff"/>`);
+s+=tree(5.6,9.6,.8)+tree(17.4,9.6,.8);
 /* labels */
-const L=[["Serraria",[2.1,1.6,2.45],1,"Corta a tora. A madeira serrada segue pela estrada e o resíduo sobe pela esteira amarela. São 672 m³ de resíduo por mês."],
-["Picador e silo",[2.2,8.2,3.4],2,"O picador transforma as sobras em cavaco, e o silo guarda tudo em lugar coberto, porque resíduo molhado rende menos calor. A estufa usa 480 m³ por mês; os outros 192 vão para carvão, aproveitamento ou venda."],
-["Caldeira",[7.3,8.2,2.15],3,"Queima o resíduo e aquece a água, que sai pelo cano vermelho e volta mais fria pelo azul. São 3 MW no total, de preferência em duas unidades de 1,5 MW: a parada de uma não apaga a estufa inteira."],
-["Estufa, 8 câmaras",[18.3,1.5,2.1],4,"A água quente passa por dentro de tubos e aquece o ar, e o ar seca a madeira. Cinco câmaras são para madeira densa, como maçaranduba, cumaru e angelim, que fica cerca de 11 dias. Três são para leve e média, como cedrinho e tauari, que fica cerca de 6. Somam-se 2 dias de carga e descarga."],
+const L=[["Serraria",[2.1,7.6,2.45],1,"Corta a tora. A madeira serrada segue pela estrada e o resíduo sobe pela esteira amarela. São 672 m³ de resíduo por mês."],
+["Picador e silo",[2.2,2,3.3],2,"O picador transforma as sobras em cavaco, e o silo guarda tudo em lugar coberto, porque resíduo molhado rende menos calor. A estufa usa 480 m³ por mês; os outros 192 vão para carvão, aproveitamento ou venda."],
+["Caldeira",[7.3,2.5,2.15],3,"Queima o resíduo e aquece a água, que sai pelo cano vermelho e volta mais fria pelo azul. São 3 MW no total, de preferência em duas unidades de 1,5 MW: a parada de uma não apaga a estufa inteira."],
+["Densa: 5 câmaras",[14.8,.6,2.1],"4A","Estufa da madeira densa, como maçaranduba, cumaru e angelim (tábuas escuras). A madeira chega do galpão com cerca de 30% de umidade e fica cerca de 11 dias, mais 2 de carga e descarga. A densa seca devagar e racha se for apressada. A água quente passa por dentro de tubos e aquece o ar, sem encostar na madeira."],
+["Leve e média: 3 câmaras",[19.4,.6,2.1],"4B","Estufa da madeira leve e média, como cedrinho e tauari (tábuas claras). Vem direto da serra, com muita água, e fica cerca de 6 dias, mais 2 de carga e descarga. Seca mais rápido, por isso precisa de menos câmaras."],
 ["Madeira seca",[23.3,1.9,2.75],5,"Sai da estufa com 12% de umidade e espera a entrega em lugar coberto, para não pegar chuva. A madeira passa pela estufa uma vez só e não vai à caldeira."],
-["Galpão",[8,1.5,2.35],0,"Só a madeira densa espera aqui antes da estufa, até cerca de 30% de umidade. É o que reduz a obra de onze para oito câmaras."],
-["Chaminé",[9.7,6.9,4.6],0,"Antes dela, o multiciclone separa a fuligem dos gases. A chaminé tem ponto de coleta para medir a emissão. A altura depende da prefeitura, que pode limitar a 8 m na orla."],
-["Placas solares",[13.2,.9,2.1],0,"Ficam no telhado da estufa e reduzem a conta de luz."],
-["Baterias (BESS)",[19.6,7.7,1.5],0,"O BESS é o sistema de armazenamento de energia em baterias. É o apoio principal: sustenta a estufa por cerca de 3 horas quando a rede cai e pode economizar no horário de ponta."],
-["Gerador de reserva",[23.7,7.9,1.2],0,"Um só gerador a diesel. Entra apenas quando a queda dura mais que a carga do BESS."]];
-s+=L.map((l,i)=>{const [a,b]=P(...l[1]),w=l[0].length*9.3+(l[2]?48:24),y=b-(l[2]?52:40);return `<g class="lb" data-i="${i}"><path d="M${a} ${y+15}V${b}" stroke="#1d2b22" stroke-width="1.6"/><rect x="${a-w/2}" y="${y-17}" width="${w}" height="34" rx="17"/>${l[2]?`<circle cx="${a-w/2+17}" cy="${y}" r="12"/><text class="c n" x="${a-w/2+17}" y="${y+6}">${l[2]}</text>`:""}<text class="c" x="${a+(l[2]?12:0)}" y="${y+6}">${l[0]}</text></g>`}).join("");
-const [ha,hb]=P(12.6,7.7,.35),[ca,cb]=P(12.6,8.6,.3);
-s+=`<g style="paint-order:stroke" stroke="#c9dcb9" stroke-width="5" stroke-linejoin="round"><text x="${ha+6}" y="${hb-14}" style="fill:#a82c17">água quente</text><text x="${ca-190}" y="${cb+46}" style="fill:#1b5c97">água mais fria, volta</text></g>`;
+["Galpão",[8.6,7.5,2.35],0,"Só a madeira densa espera aqui antes da estufa, até cerca de 30% de umidade. É o que reduz a obra de onze para oito câmaras."],
+["Chaminé",[8.3,.6,4.6],0,"Antes dela, o multiciclone separa a fuligem dos gases. A chaminé tem ponto de coleta para medir a emissão. A altura depende da prefeitura, que pode limitar a 8 m na orla."],
+["Placas solares",[12.2,.9,2.1],0,"Ficam no telhado das duas estufas e reduzem a conta de luz."],
+["Baterias (BESS)",[21,8.1,1.5],0,"O BESS é o sistema de armazenamento de energia em baterias. É o apoio principal: sustenta a estufa por cerca de 3 horas quando a rede cai e pode economizar no horário de ponta."],
+["Gerador de reserva",[24,8.2,1.2],0,"Um só gerador a diesel. Entra apenas quando a queda dura mais que a carga do BESS."]];
+const ST={"Densa: 5 câmaras":152,"Leve e média: 3 câmaras":148,"Madeira seca":128,"Baterias (BESS)":30,"Gerador de reserva":30};
+s+=L.map((l,i)=>{const [a,b]=P(...l[1]),w=l[0].length*9.3+(l[2]?48:24),y=b-(ST[l[0]]||(l[2]?52:40)),bd={"4A":"#5c3316","4B":"#d29a4e"}[l[2]];return `<g class="lb" data-i="${i}"><path d="M${a} ${y+15}V${b}" stroke="#1d2b22" stroke-width="1.6"/><rect x="${a-w/2}" y="${y-17}" width="${w}" height="34" rx="17"${bd?` style="stroke:${bd};stroke-width:4"`:""}/>${l[2]?`<circle cx="${a-w/2+17}" cy="${y}" r="${l[2].length?14:12}"/><text class="c n" x="${a-w/2+17}" y="${y+(l[2].length?5:6)}" style="font-size:${l[2].length?14:17}px">${l[2]}</text>`:""}<text class="c" x="${a+(l[2]?12:0)}" y="${y+6}">${l[0]}</text></g>`}).join("");
+const [ha,hb]=[490,488];
+s+=`<g style="paint-order:stroke" stroke="#c9dcb9" stroke-width="5" stroke-linejoin="round"><text x="${ha}" y="${hb-24}" style="fill:#a82c17">água quente vai ↘</text><text x="${ha}" y="${hb}" style="fill:#1b5c97">água mais fria volta ↖</text></g>`;
 $("#iso").innerHTML=s;
 const go=i=>{$$(".lb").forEach(g=>g.classList.toggle("on",+g.dataset.i===i));$$("#b1 button").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));$("#t1").innerHTML=`<h3>${L[i][0]}</h3><p>${L[i][3]}</p>`;const b=$("#iso").parentNode;if(b.scrollWidth>b.clientWidth)b.scrollTo({left:P(...L[i][1])[0]*b.scrollWidth/1200-b.clientWidth/2,behavior:"smooth"})};
-$("#b1").innerHTML=L.map(l=>`<button aria-pressed="false">${l[2]?l[2]+". ":""}${l[0]}</button>`).join("");$$("#b1 button").forEach((b,i)=>b.onclick=()=>go(i));$$(".lb").forEach(g=>g.onclick=()=>go(+g.dataset.i));$("#t1").innerHTML="<h3>O resíduo vira calor, e o calor seca a madeira</h3><p>Amarelo é resíduo, vermelho é água quente, azul é a água que volta mais fria e marrom é madeira.</p>";$("#pl").innerHTML=L.map(l=>`<li${l[2]?"":' style="list-style:none"'}><b>${l[0]}.</b> ${l[3]}</li>`).join("")}
+$("#b1").innerHTML=L.map(l=>`<button aria-pressed="false">${l[2]?l[2]+". ":""}${l[0]}</button>`).join("");$$("#b1 button").forEach((b,i)=>b.onclick=()=>go(i));$$(".lb").forEach(g=>g.onclick=()=>go(+g.dataset.i));$("#t1").innerHTML="<h3>O resíduo vira calor, e o calor seca a madeira</h3><p>Amarelo é resíduo, vermelho é água quente, azul é a água que volta mais fria. Tábua escura é madeira densa; tábua clara é leve e média. Cada uma tem a sua estufa.</p>";$("#pl").innerHTML=L.map(l=>`<li style="list-style:none"><b>${l[2]?l[2]+". ":""}${l[0]}.</b> ${l[3]}</li>`).join("")}
 /* ---------- shared drawings ---------- */
 const flame=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path class="fire" d="M-34 0c-10-22 6-30 8-48 12 8 14 18 12 28 9-10 12-24 8-38 20 14 24 30 21 44 7-5 10-13 9-22 15 14 13 28 5 36z" fill="#ef7d22"/><path class="fire" d="M-15 0c-5-13 7-17 8-30 15 11 20 21 13 30z" fill="#ffd34d"/></g>`;
 const plank=(x,y,w,n,g=15,c="#b8743a")=>Array(n).fill(0).map((_,i)=>`<rect class="pk" x="${x}" y="${y-i*g}" width="${w}" height="${g-4}" rx="2" fill="${c}"/><path d="M${x+8} ${y-i*g+4}h${w*.4}" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>`).join("");
@@ -353,11 +361,13 @@ ${num(60,222,1)+num(240,284,2)+num(470,240,3)+num(766,140,4)+num(1000,60,5)}
 <text x="1028" y="54" style="font-size:20px">Umidade sai</text><text x="1028" y="76" style="font-weight:450;font-size:16px;fill:#4a5d51">pelo telhado</text>
 ${lab(105,534,"Resíduo","picado, no silo")+lab(319,534,"Fogo","na caldeira")+lab(820,534,"Ar quente seca a madeira","os ventiladores fazem o ar circular entre as tábuas")}
 <text x="364" y="190" style="fill:#a82c17;font-size:19px">água quente</text><text x="440" y="436" style="fill:#1b5c97;font-size:19px">água volta</text>
-<g transform="translate(1118 180)"><rect x="-16" width="32" height="300" rx="16" fill="#fff" stroke="#1d2b22" stroke-width="2.5"/><rect id="lvl" x="-11" width="22" rx="11" fill="#5aa7e0"/><text class="c" y="-14" style="font-size:16px">30%</text><text class="c" y="322" style="font-size:16px">12%</text></g>
+<g transform="translate(1118 180)"><rect x="-16" width="32" height="300" rx="16" fill="#fff" stroke="#1d2b22" stroke-width="2.5"/><rect id="lvl" x="-11" width="22" rx="11" fill="#5aa7e0"/><text class="c" id="u0" y="-14" style="font-size:16px">30%</text><text class="c" y="322" style="font-size:16px">12%</text></g>
 <text class="c" x="1118" y="534" style="font-size:16px">Umidade</text><text class="c" x="1118" y="554" style="font-size:16px">da madeira</text>`;
 const mix=(a,b,k)=>"#"+[0,2,4].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-k)+parseInt(b.substr(i,2),16)*k).toString(16).padStart(2,"0")).join("");
-const set=()=>{const d=+$("#day").value,k=d/11,h=Math.max(22,290*(1-k));$("#dayo").textContent=`dia ${d} de 11`;$$("#stk .pk").forEach(p=>p.setAttribute("fill",mix("6f3f1c","dba468",k)));$("#lvl").setAttribute("height",h);$("#lvl").setAttribute("y",295-h);$("#dr").style.opacity=1-k*.95;
-$("#t3").innerHTML=d===0?"<p><b>Entrada.</b> A madeira densa chega do galpão com cerca de 30% de umidade, escura e pesada.</p>":d===11?"<p><b>Saída.</b> Cerca de 11 dias depois, a madeira está com 12% de umidade e pronta para entrega.</p>":"<p><b>Secando.</b> O ar quente passa entre as tábuas, puxa a umidade e ela sai pelo telhado.</p>"};
+const KD={d:{n:11,u:"30%",a:"3f2210",b:"8a5128",t:"Madeira densa na estufa",i:"A madeira densa chega do galpão com cerca de 30% de umidade.",o:"Cerca de 11 dias"},l:{n:6,u:"130%",a:"b98543",b:"f0cb96",t:"Madeira leve e média na estufa",i:"A madeira leve e média vem direto da serra, com cerca de 130% de umidade.",o:"Cerca de 6 dias"}};let kd=KD.d;
+const set=()=>{const d=+$("#day").value,k=d/kd.n,h=Math.max(22,290*(1-k));$("#dayl").textContent=kd.t;$("#u0").textContent=kd.u;$("#dayo").textContent=`dia ${d} de ${kd.n}`;$$("#stk .pk").forEach(p=>p.setAttribute("fill",mix(kd.a,kd.b,k)));$("#lvl").setAttribute("height",h);$("#lvl").setAttribute("y",295-h);$("#dr").style.opacity=1-k*.95;
+$("#t3").innerHTML=d===0?`<p><b>Entrada.</b> ${kd.i}</p>`:d===kd.n?`<p><b>Saída.</b> ${kd.o} depois, a madeira está com 12% de umidade e pronta para entrega.</p>`:"<p><b>Secando.</b> O ar quente passa entre as tábuas, puxa a umidade e ela sai pelo telhado.</p>"};
+$$("#kind button").forEach(b=>b.onclick=()=>{press($("#kind"),b);const q=$("#day").value/kd.n;kd=KD[b.dataset.k];$("#day").max=kd.n;$("#day").value=Math.round(q*kd.n);set()});
 $("#day").oninput=set;set()}}
 /* residue flow: 1 unit of height = 8 m3 */
 {const h=x=>x/8,rib=(x0,y0,x1,y1,w,c)=>{const m=(x0+x1)/2;return `<path d="M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}V${y1+w}C${m} ${y1+w} ${m} ${y0+w} ${x0} ${y0+w}z" fill="${c}" fill-opacity=".32"/>`},
